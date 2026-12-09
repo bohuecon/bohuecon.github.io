@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Fudan IO Workshop Poster | December 15, 2026</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+      width: 210mm;
+      height: 297mm;
+      background: #f8f6f1;
+      color: #162238;
+      font-family: 'Avenir Next', 'Helvetica Neue', 'PingFang SC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #f8f6f1;
+      position: relative;
+    }
+
+    /* ======================================================================
+       1. Artistic Geometric Hero Header
+       ====================================================================== */
+    .hero {
+      position: relative;
+      height: 66mm;
+      background: #162238;
+      color: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 9mm 14mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #e8c382;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: 'Baskerville', 'Palatino', 'Georgia', serif;
+      font-size: 30pt;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      margin-top: 2.2mm;
+      font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+      font-size: 16.5pt;
+      color: #f3e6d0;
+      letter-spacing: 1.5px;
+    }
+
+    /* ======================================================================
+       2. Logistics Band
+       ====================================================================== */
+    .logistics {
+      background: #8b1e2b;
+      color: #ffffff;
+      padding: 3.4mm 14mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .log-left-cn {
+      font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+      font-size: 9.2pt;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .log-left {
+      font-size: 8.4pt;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.2px;
+      margin-top: 0.3mm;
+    }
+
+    .log-right {
+      text-align: right;
+      font-size: 8.4pt;
+      font-weight: 500;
+    }
+
+    .log-right-cn {
+      font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+      font-size: 9.2pt;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .log-right-en {
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 0.3mm;
+    }
+
+    /* ======================================================================
+       3. Program Body
+       ====================================================================== */
+    .main {
+      flex: 1;
+      padding: 6mm 14mm 5.5mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .session {
+      margin-bottom: 4.5mm;
+    }
+
+    .session.afternoon {
+      margin-bottom: 0;
+    }
+
+    .session-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 1.4mm;
+      margin-bottom: 2.2mm;
+      border-bottom: 1.5px solid rgba(22, 34, 56, 0.16);
+    }
+
+    .session-title {
+      font-family: 'Baskerville', 'Palatino', 'Georgia', serif;
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #8b1e2b;
+      letter-spacing: 0.2px;
+    }
+
+    .session-chair {
+      font-size: 8.6pt;
+      color: #555c68;
+    }
+
+    .schedule {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 26mm 1fr;
+      gap: 3.5mm;
+      padding: 1.2mm 2.5mm;
+      border-radius: 3px;
+      align-items: start;
+    }
+
+    .item.is-break {
+      background: #ede9df;
+      padding: 1.3mm 2.5mm;
+      align-items: center;
+    }
+
+    .item.is-keynote {
+      background: #ffffff;
+      border-left: 3px solid #8b1e2b;
+      box-shadow: 0 1px 4px rgba(22, 34, 56, 0.06);
+      padding: 1.7mm 2.8mm 1.7mm 2.4mm;
+    }
+
+    .time {
+      font-size: 8.8pt;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #4f5662;
+      line-height: 1.35;
+    }
+
+    .item.is-keynote .time {
+      color: #8b1e2b;
+    }
+
+    .keynote-tag {
+      display: inline-block;
+      margin-top: 0.8mm;
+      padding: 0.3mm 1.5mm;
+      font-size: 6.2pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: #8b1e2b;
+      border-radius: 2px;
+    }
+
+    .paper {
+      font-size: 10.2pt;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #162238;
+    }
+
+    .speaker {
+      font-size: 8.8pt;
+      line-height: 1.34;
+      color: #4b525e;
+      margin-top: 0.45mm;
+    }
+
+    .speaker strong {
+      font-weight: 600;
+      color: #162238;
+    }
+
+    .break-label {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #2f3540;
+    }
+
+    .break-note {
+      font-weight: 400;
+      color: #5a616d;
+    }
+
+    /* ======================================================================
+       4. Footer (Organizers, Hosts, Link)
+       ====================================================================== */
+    .footer {
+      margin-top: auto;
+      padding-top: 3.8mm;
+      border-top: 1px solid rgba(22, 34, 56, 0.16);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 6mm;
+      align-items: start;
+    }
+
+    .footer-label {
+      font-size: 6.5pt;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #8b1e2b;
+      margin-bottom: 0.8mm;
+    }
+
+    .footer-text {
+      font-size: 7.9pt;
+      font-weight: 500;
+      line-height: 1.42;
+      color: #162238;
+    }
+
+    .footer-text span {
+      font-weight: 400;
+      color: #555c68;
+    }
+
+    .footer-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .footer-cta {
+      display: inline-block;
+      padding: 1.8mm 3.5mm;
+      background: #8b1e2b;
+      color: #ffffff;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      border-radius: 3px;
+    }
+
+    .footer-cta-cn {
+      margin-top: 1mm;
+      font-size: 7.4pt;
+      color: #555c68;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="poster">
+
+    <!-- 1. Artistic Geometric Hero Header -->
+    <header class="hero">
+      <svg class="hero-art" viewBox="0 0 800 260" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#121c36" />
+            <stop offset="45%" stop-color="#242954" />
+            <stop offset="78%" stop-color="#5c2849" />
+            <stop offset="100%" stop-color="#b86b35" />
+          </linearGradient>
+          <linearGradient id="auroraGlow" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e8a849" stop-opacity="0.32" />
+            <stop offset="50%" stop-color="#c95b6b" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#4b6cb7" stop-opacity="0.15" />
+          </linearGradient>
+        </defs>
+
+        <!-- Radiant twilight sky -->
+        <rect width="800" height="260" fill="url(#skyGrad)" />
+        <path d="M 300 260 Q 540 80 800 40 L 800 260 Z" fill="url(#auroraGlow)" />
+        <path d="M 420 260 Q 620 140 800 110 L 800 260 Z" fill="#e8b25c" opacity="0.16" />
+
+        <!-- Golden horizon line -->
+        <line x1="0" y1="258" x2="800" y2="258" stroke="#e8b25c" stroke-width="3" opacity="0.85" />
+      </svg>
+
+      <div class="hero-top">
+        <span>School of Economics &middot; Fudan University</span>
+        <span>Shanghai &middot; December 15, 2026</span>
+      </div>
+
+      <div class="hero-center">
+        <h1 class="hero-title">Fudan IO Workshop</h1>
+        <div class="hero-subtitle">复旦产业组织研讨会：平台设计与市场竞争</div>
+      </div>
+    </header>
+
+    <!-- 2. Logistics Band -->
+    <section class="logistics">
+      <div>
+        <div class="log-left-cn">2026年12月15日（周二） &middot; 09:15 &ndash; 17:15</div>
+        <div class="log-left">Tuesday, December 15, 2026 &nbsp;&middot;&nbsp; 09:15 &ndash; 17:15</div>
+      </div>
+      <div class="log-right">
+        <div class="log-right-cn">复旦大学经济学院 1626 会议室</div>
+        <div class="log-right-en">Room 1626, School of Economics, Fudan University</div>
+      </div>
+    </section>
+
+    <!-- 3. Program Body -->
+    <main class="main">
+
+      <!-- Morning Session -->
+      <section class="session">
+        <div class="session-head">
+          <div class="session-title">Morning Session</div>
+          <div class="session-chair">Chair: Muxin Li (SIMIS)</div>
+        </div>
+
+        <div class="schedule">
+          <div class="item is-break">
+            <div class="time">09:15 &ndash; 09:20</div>
+            <div class="break-label">Welcome Remarks</div>
+          </div>
+
+          <div class="item">
+            <div class="time">09:20 &ndash; 10:00</div>
+            <div>
+              <div class="paper">Choose for You, or Let You Choose? Recommendation Algorithms and Platform Interface Design</div>
+              <div class="speaker"><strong>Bo Hu</strong>, Fudan University</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time">10:00 &ndash; 10:40</div>
+            <div>
+              <div class="paper">Most-Favored-Nation Clauses and the Scope of Entry</div>
+              <div class="speaker"><strong>Zheng Gong</strong>, The Chinese University of Hong Kong, Shenzhen</div>
+            </div>
+          </div>
+
+          <div class="item is-break">
+            <div class="time">10:40 &ndash; 11:05</div>
+            <div class="break-label">Coffee Break</div>
+          </div>
+
+          <div class="item is-keynote">
+            <div class="time">
+              11:05 &ndash; 11:55
+              <div><span class="keynote-tag">Keynote</span></div>
+            </div>
+            <div>
+              <div class="paper">Procrastination and Competition Failure</div>
+              <div class="speaker"><strong>Paul Heidhues</strong>, Chair in Behavioral and Competition Economics, DICE, Heinrich Heine University D&uuml;sseldorf</div>
+            </div>
+          </div>
+
+          <div class="item is-break">
+            <div class="time">12:00 &ndash; 12:05</div>
+            <div class="break-label">Group Photo</div>
+          </div>
+
+          <div class="item is-break">
+            <div class="time">12:05 &ndash; 14:00</div>
+            <div class="break-label">Lunch <span class="break-note">(SOE 1st Floor, Speakers &amp; Invited Guests Only)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Afternoon Session -->
+      <section class="session afternoon">
+        <div class="session-head">
+          <div class="session-title">Afternoon Session</div>
+          <div class="session-chair">Chair: Cong Pan (Kyoto Sangyo University)</div>
+        </div>
+
+        <div class="schedule">
+          <div class="item">
+            <div class="time">14:00 &ndash; 14:40</div>
+            <div>
+              <div class="paper">Tying in Two-sided Markets</div>
+              <div class="speaker"><strong>Ting Li</strong>, Fudan University</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time">14:40 &ndash; 15:20</div>
+            <div>
+              <div class="paper">Consent-or-Pay: Pricing Privacy and Data Sharing</div>
+              <div class="speaker"><strong>Yucheng Ding</strong>, Wuhan University</div>
+            </div>
+          </div>
+
+          <div class="item is-break">
+            <div class="time">15:20 &ndash; 15:45</div>
+            <div class="break-label">Coffee Break</div>
+          </div>
+
+          <div class="item">
+            <div class="time">15:45 &ndash; 16:25</div>
+            <div>
+              <div class="paper">Pooled vs. Siloed Data Pricing Algorithm Design: When Restricting Cross-Firm Data Pooling Lowers Welfare</div>
+              <div class="speaker"><strong>Dingwei Gu</strong>, School of Management, Fudan University</div>
+            </div>
+          </div>
+
+          <div class="item is-keynote">
+            <div class="time">
+              16:25 &ndash; 17:15
+              <div><span class="keynote-tag">Keynote</span></div>
+            </div>
+            <div>
+              <div class="paper">Business Model Competition and the Supply of Privacy-preserving Apps</div>
+              <div class="speaker"><strong>Doh-Shin Jeon</strong>, Toulouse School of Economics</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Footer -->
+      <footer class="footer">
+        <div>
+          <div class="footer-label">Organizers</div>
+          <div class="footer-text">Bo Hu <span>(Fudan University)</span></div>
+          <div class="footer-text">Muxin Li <span>(SIMIS)</span></div>
+          <div class="footer-text">Ting Li <span>(Fudan University)</span></div>
+        </div>
+
+        <div>
+          <div class="footer-label">Hosted By</div>
+          <div class="footer-text">复旦大学世界经济研究所<br><span>Institute of World Economy, Fudan University</span></div>
+          <div class="footer-text" style="margin-top: 1.2mm;">复旦大学博弈论与数量经济研究中心<br><span>Center for Game Theory and Quantitative Economics, Fudan University</span></div>
+        </div>
+
+        <div class="footer-right">
+          <a class="footer-cta" href="https://bohuecon.github.io/workshops/dec15-2026.html" target="_blank" rel="noopener">Abstracts &#8599;</a>
+          <div class="footer-cta-cn">点击查看摘要与议程</div>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+</body>
+
+</html>
