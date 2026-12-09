@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Fudan IO Workshop #3 Poster | December 22, 2026</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+      width: 210mm;
+      height: 297mm;
+      background: #f8f6f1;
+      color: #162238;
+      font-family: 'Avenir Next', 'Helvetica Neue', 'PingFang SC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #f8f6f1;
+      position: relative;
+    }
+
+    /* ======================================================================
+       1. Artistic Geometric Hero Header
+       ====================================================================== */
+    .hero {
+      position: relative;
+      height: 61mm;
+      background: #162238;
+      color: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 8mm 14mm 7mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #e8c382;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: 'Baskerville', 'Palatino', 'Georgia', serif;
+      font-size: 30pt;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      margin-top: 2.2mm;
+      font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+      font-size: 18.5pt;
+      color: #f3e6d0;
+      letter-spacing: 2px;
+    }
+
+    /* ======================================================================
+       2. Logistics Band
+       ====================================================================== */
+    .logistics {
+      background: #8b1e2b;
+      color: #ffffff;
+      padding: 2.8mm 14mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .log-left-cn {
+      font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+      font-size: 9.2pt;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .log-left {
+      font-size: 8.4pt;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      letter-spacing: 0.2px;
+      margin-top: 0.3mm;
+    }
+
+    .log-right {
+      text-align: right;
+      font-size: 8.4pt;
+      font-weight: 500;
+    }
+
+    .log-right-cn {
+      font-family: 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+      font-size: 9.2pt;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .log-right-en {
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 0.3mm;
+    }
+
+    /* ======================================================================
+       3. Program Body
+       ====================================================================== */
+    .main {
+      flex: 1;
+      padding: 5mm 14mm 4.5mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .session {
+      margin-bottom: 4.5mm;
+    }
+
+    .session.afternoon {
+      margin-bottom: 0;
+    }
+
+    .session-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 1.4mm;
+      margin-bottom: 2.2mm;
+      border-bottom: 1.5px solid rgba(22, 34, 56, 0.16);
+    }
+
+    .session-title {
+      font-family: 'Baskerville', 'Palatino', 'Georgia', serif;
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #8b1e2b;
+      letter-spacing: 0.2px;
+    }
+
+    .session-chair {
+      font-size: 8.6pt;
+      color: #555c68;
+    }
+
+    .schedule {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 26mm 1fr;
+      gap: 3.5mm;
+      padding: 1.3mm 2.5mm;
+      border-radius: 3px;
+      align-items: start;
+    }
+
+    .item.is-break {
+      background: #ede9df;
+      padding: 1.4mm 2.5mm;
+      align-items: center;
+    }
+
+    .item.is-keynote {
+      position: relative;
+      background: #ffffff;
+      border-left: 3px solid #8b1e2b;
+      box-shadow: 0 1px 5px rgba(22, 34, 56, 0.08);
+      padding: 2.2mm 26mm 2.2mm 2.8mm;
+      margin-top: 1.8mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+      overflow: visible;
+    }
+
+    .keynote-cutout {
+      position: absolute;
+      right: 2mm;
+      bottom: 0;
+      height: 22.5mm;
+      width: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 5px rgba(22, 34, 56, 0.25));
+      z-index: 3;
+    }
+
+    .keynote-cutout img {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .keynote-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5mm;
+    }
+
+    .keynote-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .keynote-time {
+      font-size: 8.8pt;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #8b1e2b;
+    }
+
+    .keynote-tag {
+      display: inline-block;
+      padding: 0.35mm 1.6mm;
+      font-size: 6.2pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: #8b1e2b;
+      border-radius: 2px;
+    }
+
+    .keynote-speaker {
+      font-size: 8.5pt;
+      line-height: 1.3;
+      color: #4b525e;
+    }
+
+    .keynote-speaker strong {
+      font-size: 9pt;
+      font-weight: 600;
+      color: #162238;
+    }
+
+    .keynote-paper {
+      font-size: 10.2pt;
+      font-weight: 600;
+      line-height: 1.28;
+      color: #162238;
+      padding-top: 0.8mm;
+      border-top: 1px solid rgba(22, 34, 56, 0.1);
+    }
+
+    .time {
+      font-size: 8.8pt;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #4f5662;
+      line-height: 1.35;
+    }
+
+    .paper {
+      font-size: 10.2pt;
+      font-weight: 600;
+      line-height: 1.32;
+      color: #162238;
+    }
+
+    .speaker {
+      font-size: 8.8pt;
+      line-height: 1.34;
+      color: #4b525e;
+      margin-top: 0.45mm;
+    }
+
+    .speaker strong {
+      font-weight: 600;
+      color: #162238;
+    }
+
+    .break-label {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #2f3540;
+    }
+
+    .break-note {
+      font-weight: 400;
+      color: #5a616d;
+    }
+
+    /* ======================================================================
+       4. Footer (Organizers, Hosts, Link)
+       ====================================================================== */
+    .footer {
+      margin-top: auto;
+      padding-top: 3mm;
+      border-top: 1px solid rgba(22, 34, 56, 0.16);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 4mm;
+      align-items: start;
+    }
+
+    .footer-label {
+      font-size: 6.5pt;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #8b1e2b;
+      margin-bottom: 0.8mm;
+    }
+
+    .footer-text {
+      font-size: 7.9pt;
+      font-weight: 500;
+      line-height: 1.42;
+      color: #162238;
+    }
+
+    .footer-text span {
+      font-weight: 400;
+      color: #555c68;
+    }
+
+    .footer-right {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .footer-cta {
+      display: inline-block;
+      padding: 1.8mm 3.5mm;
+      background: #8b1e2b;
+      color: #ffffff;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      border-radius: 3px;
+    }
+
+    .footer-url {
+      margin-top: 1mm;
+      font-size: 7.1pt;
+      font-weight: 600;
+      color: #162238;
+    }
+
+    .footer-cta-cn {
+      margin-top: 0.6mm;
+      font-size: 7pt;
+      color: #555c68;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="poster">
+
+    <!-- 1. Artistic Geometric Hero Header -->
+    <header class="hero">
+      <svg class="hero-art" viewBox="0 0 800 260" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#121c36" />
+            <stop offset="45%" stop-color="#242954" />
+            <stop offset="78%" stop-color="#5c2849" />
+            <stop offset="100%" stop-color="#b86b35" />
+          </linearGradient>
+          <linearGradient id="auroraGlow" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e8a849" stop-opacity="0.32" />
+            <stop offset="50%" stop-color="#c95b6b" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#4b6cb7" stop-opacity="0.15" />
+          </linearGradient>
+        </defs>
+
+        <!-- Radiant twilight sky -->
+        <rect width="800" height="260" fill="url(#skyGrad)" />
+        <path d="M 300 260 Q 540 80 800 40 L 800 260 Z" fill="url(#auroraGlow)" />
+        <path d="M 420 260 Q 620 140 800 110 L 800 260 Z" fill="#e8b25c" opacity="0.16" />
+
+        <!-- Golden horizon line -->
+        <line x1="0" y1="258" x2="800" y2="258" stroke="#e8b25c" stroke-width="3" opacity="0.85" />
+      </svg>
+
+      <div class="hero-top">
+        <span>School of Economics &middot; Fudan University</span>
+        <span>Shanghai &middot; December 22, 2026</span>
+      </div>
+
+      <div class="hero-center">
+        <h1 class="hero-title">Fudan IO Workshop</h1>
+        <div class="hero-subtitle">复旦产业组织研讨会</div>
+      </div>
+    </header>
+
+    <!-- 2. Logistics Band -->
+    <section class="logistics">
+      <div>
+        <div class="log-left-cn">2026年12月22日（周二） &middot; 09:15 &ndash; 16:45</div>
+        <div class="log-left">Tuesday, December 22, 2026 &nbsp;&middot;&nbsp; 09:15 &ndash; 16:45</div>
+      </div>
+      <div class="log-right">
+        <div class="log-right-cn">复旦大学经济学院</div>
+        <div class="log-right-en">School of Economics, Fudan University</div>
+      </div>
+    </section>
+
+    <!-- 3. Program Body -->
+    <main class="main">
+
+      <!-- Morning Session -->
+      <section class="session">
+        <div class="session-head">
+          <div class="session-title">Morning Session</div>
+          <div class="session-chair">Chair: Bo Hu (Fudan University)</div>
+        </div>
+
+        <div class="schedule">
+          <div class="item">
+            <div class="time">09:15 &ndash; 09:55</div>
+            <div>
+              <div class="paper">Gatekeepers and Cross-Market Self-Preferencing: Incentives and Welfare Trade-offs in Two-sided Markets</div>
+              <div class="speaker"><strong>Muxin Li</strong>, Shanghai Institute for Mathematics and Interdisciplinary Sciences (SIMIS)</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="time">09:55 &ndash; 10:35</div>
+            <div>
+              <div class="paper">Selling to searching consumers: Product returns versus information disclosure</div>
+              <div class="speaker"><strong>Yang Yang</strong>, Tsinghua University</div>
+            </div>
+          </div>
+
+          <div class="item is-break">
+            <div class="time">10:35 &ndash; 11:05</div>
+            <div class="break-label">Coffee Break</div>
+          </div>
+
+          <div class="item is-keynote">
+            <div class="keynote-meta">
+              <div class="keynote-badge-row">
+                <span class="keynote-tag">Keynote</span>
+                <span class="keynote-time">11:05 &ndash; 11:55</span>
+              </div>
+              <div class="keynote-speaker"><strong>Chengsi Wang</strong>, Monash University</div>
+            </div>
+            <div class="keynote-paper">Transparency Regulation in Ad Tech</div>
+            <div class="keynote-cutout">
+              <img src="chengsi_cutout.png" alt="Chengsi Wang">
+            </div>
+          </div>
+
+          <div class="item is-break">
+            <div class="time">12:00 &ndash; 14:00</div>
+            <div class="break-label">Lunch <span class="break-note">(Commune)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Afternoon Session -->
+      <section class="session afternoon">
+        <div class="session-head">
+          <div class="session-title">Afternoon Session</div>
+          <div class="session-chair">Chair: Ting Li (Fudan University)</div>
+        </div>
+
+        <div class="schedule">
+          <div class="item">
+            <div class="time">14:00 &ndash; 14:40</div>
+            <div>
+              <div class="paper">Review Informativeness, Sequential Adoption, and Platform Regulation</div>
+              <div class="speaker"><strong>Cong Pan</strong>, Kyoto Sangyo University</div>
+            </div>
+          </div>
+
+          <div class="item is-keynote">
+            <div class="keynote-meta">
+              <div class="keynote-badge-row">
+                <span class="keynote-tag">Keynote</span>
+                <span class="keynote-time">14:40 &ndash; 15:30</span>
+              </div>
+              <div class="keynote-speaker"><strong>Yu Zhou</strong>, Southern University of Science and Technology</div>
+            </div>
+            <div class="keynote-paper">Bargaining under Competitive Constraints</div>
+            <div class="keynote-cutout">
+              <img src="yuzhou_cutout.png" alt="Yu Zhou">
+            </div>
+          </div>
+
+          <div class="item is-break">
+            <div class="time">15:30 &ndash; 15:55</div>
+            <div class="break-label">Coffee Break</div>
+          </div>
+
+          <div class="item is-keynote">
+            <div class="keynote-meta">
+              <div class="keynote-badge-row">
+                <span class="keynote-tag">Keynote</span>
+                <span class="keynote-time">15:55 &ndash; 16:45</span>
+              </div>
+              <div class="keynote-speaker"><strong>Nicolas Schutz</strong>, University of Mannheim</div>
+            </div>
+            <div class="keynote-paper">Merger Control in a Changing World</div>
+            <div class="keynote-cutout">
+              <img src="nicolas_cutout.png" alt="Nicolas Schutz">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Footer -->
+      <footer class="footer">
+        <div>
+          <div class="footer-label">Organizers</div>
+          <div class="footer-text">Bo Hu <span>(Fudan University)</span></div>
+          <div class="footer-text">Muxin Li <span>(SIMIS)</span></div>
+          <div class="footer-text">Ting Li <span>(Fudan University)</span></div>
+        </div>
+
+        <div>
+          <div class="footer-label">Hosted By</div>
+          <div class="footer-text">复旦大学世界经济研究所<br><span>Institute of World Economy, Fudan University</span></div>
+          <div class="footer-text" style="margin-top: 1.2mm;">复旦大学博弈论与数量经济研究中心<br><span>Center for Game Theory and Quantitative Economics, Fudan University</span></div>
+        </div>
+
+        <div class="footer-right">
+          <a class="footer-cta" href="https://bohuecon.github.io/io3" target="_blank" rel="noopener">Abstracts &#8599;</a>
+          <div class="footer-url">bohuecon.github.io/io3</div>
+          <div class="footer-cta-cn">点击或访问查看摘要与议程</div>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+</body>
+
+</html>
